@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>아두이노 조도+거리 기반 LED 제어</title>
+  <title>아두이노 발표 자료</title>
   <style>
     body {
       font-family: 'Arial', sans-serif;
@@ -11,9 +11,10 @@
       padding: 0;
       background-color: #f4f4f4;
       color: #333;
+      font-size: 20px;
     }
     .slide {
-      padding: 40px;
+      padding: 60px;
       height: 100vh;
       box-sizing: border-box;
     }
@@ -23,8 +24,33 @@
     .slide:nth-child(even) {
       background-color: #e0f7fa;
     }
-    h1, h2 {
+    h1 {
+      font-size: 42px;
+      margin-bottom: 20px;
       color: #00796b;
+    }
+    h2 {
+      font-size: 32px;
+      margin-top: 30px;
+      color: #00796b;
+    }
+    p {
+      font-size: 22px;
+      line-height: 1.6;
+    }
+    ul, ol {
+      font-size: 22px;
+      margin-left: 20px;
+    }
+    pre {
+      background-color: #eee;
+      padding: 10px;
+      font-size: 18px;
+      overflow-x: auto;
+    }
+    .centered {
+      text-align: center;
+      margin-top: 20%;
     }
     .page {
       page-break-after: always;
@@ -33,10 +59,19 @@
 </head>
 <body>
 
+  <!-- Slide 0: 표지 -->
+  <section class="slide page">
+    <div class="centered">
+      <h1>아두이노 기반 스마트 LED 시스템</h1>
+      <h2>초음파 + 조도 센서를 활용한 거리 감지 LED 제어</h2>
+      <p>제작자: 고나겸, 양선우</p>
+      <p>날짜: 2025년 9월</p>
+    </div>
+  </section>
+
   <!-- Slide 1: 프로젝트 개요 -->
   <section class="slide page">
-    <h1>아두이노 기반 스마트 LED 시스템</h1>
-    <h2>프로젝트 개요</h2>
+    <h1>프로젝트 개요</h1>
     <p>이 프로젝트는 초음파 센서와 조도 센서를 이용하여, 어두운 환경에서 사람의 접근 거리(센티미터 단위)에 따라 LED를 점등하는 시스템입니다.</p>
     <ul>
       <li>조도가 낮을 때만 작동</li>
@@ -47,7 +82,7 @@
 
   <!-- Slide 2: 센서 및 구성 요소 설명 -->
   <section class="slide page">
-    <h2>사용된 센서 및 구성 요소</h2>
+    <h1>센서 및 구성 요소</h1>
     <ul>
       <li><strong>조도 센서 (LDR)</strong>: 주변 밝기를 측정 (0~1023)</li>
       <li><strong>초음파 센서 (HC-SR04)</strong>: 물체까지의 거리를 측정</li>
@@ -65,22 +100,22 @@
 
   <!-- Slide 3: 조도 감지 및 조건 처리 -->
   <section class="slide page">
-    <h2>조도 센서 동작</h2>
-    <p>조도 값이 기준값(<code>lightThreshold = 500</code>)보다 낮을 경우에만 시스템이 동작합니다.</p>
+    <h1>조도 감지 조건 처리</h1>
+    <p>조도 값이 기준값(<code>lightThreshold = 500</code>)보다 낮을 경우에만 시스템이 작동합니다.</p>
     <pre>
-if (lightValue < lightThreshold) {
+if (lightValue &lt; lightThreshold) {
   // 거리 측정 및 LED 제어
 } else {
   // LED 모두 OFF
 }
     </pre>
-    <p>즉, 낮(밝을 때)에는 모든 LED가 꺼지며, 밤(어두울 때)에만 LED가 점등됩니다.</p>
+    <p>즉, 낮(밝을 때)에는 모든 LED가 꺼지고, 밤(어두울 때)에만 작동합니다.</p>
   </section>
 
   <!-- Slide 4: 거리 측정 및 LED 제어 -->
   <section class="slide page">
-    <h2>거리 측정 및 LED 제어 로직</h2>
-    <p>초음파 센서로 거리 측정 후, 아래 구간에 따라 LED 점등:</p>
+    <h1>거리 측정과 LED 제어</h1>
+    <p>초음파 센서로 거리 측정 후, 아래 거리 구간에 따라 LED가 점등됩니다:</p>
     <ul>
       <li>거리 &gt; 6.8cm: 모든 LED 꺼짐</li>
       <li>5cm &lt; 거리 ≤ 6.8cm: LED1 ON</li>
@@ -90,25 +125,25 @@ if (lightValue < lightThreshold) {
     <pre>
 distance = duration * 0.034 / 2;
     </pre>
-    <p>위 식은 초음파의 속도를 기반으로 거리(cm)를 계산합니다.</p>
+    <p>위 식은 초음파의 속도를 기반으로 거리(cm)를 계산하는 공식입니다.</p>
   </section>
 
-  <!-- Slide 5: 전체 흐름 및 요약 -->
+  <!-- Slide 5: 전체 동작 흐름 및 요약 -->
   <section class="slide page">
-    <h2>전체 동작 흐름 요약</h2>
+    <h1>전체 동작 흐름 및 요약</h1>
     <ol>
-      <li>LDR로 조도 측정</li>
+      <li>LDR로 주변 조도 측정</li>
       <li>어두우면 초음파로 거리 측정</li>
       <li>거리 구간에 따라 LED 1~3 점등</li>
-      <li>밝을 경우 LED는 항상 꺼짐</li>
+      <li>밝을 경우 모든 LED 꺼짐</li>
     </ol>
-    <h3>활용 예시</h3>
+    <h2>활용 예시</h2>
     <ul>
       <li>야간 자동 조명 시스템</li>
-      <li>접근 거리 표시 장치</li>
+      <li>접근 거리 시각화 장치</li>
       <li>에너지 절약형 감지 시스템</li>
     </ul>
-    <p><strong>Arduino + Sensor + Logic</strong>을 이용한 스마트 환경 구현 예시입니다.</p>
+    <p><strong>Arduino + 센서 + 제어 로직</strong>을 활용한 스마트 환경 구현 사례입니다.</p>
   </section>
 
 </body>
